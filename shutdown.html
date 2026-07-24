@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Desligamento do Windows XP Clone.">
+    <title>Desligando | Windows XP Clone</title>
+    <link rel="stylesheet" href="assets/css/style2.css">
+</head>
+<body class="shutdown-page">
+    <section id="shutdownIntro" class="intro" aria-label="Animação de desligamento">
+        <video id="shutdownVideo" muted autoplay playsinline preload="auto">
+            <source src="assets/video/xp-intro.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo HTML5.
+        </video>
+        <p id="shutdownMessage" class="intro-message" hidden aria-live="polite"></p>
+        <div id="shutdownControls" class="intro-controls">
+            <button id="shutdownPlay" class="intro-button" type="button">Reproduzir desligamento</button>
+            <button id="skipShutdown" class="intro-button" type="button">Continuar</button>
+        </div>
+    </section>
+
+    <main id="powerScreen" class="power-screen" hidden aria-labelledby="powerTitle">
+        <div>
+            <p id="powerTitle">O Windows XP está desligado.</p>
+            <button id="powerButton" class="power-button" type="button" aria-label="Ligar o Windows XP">
+                <span aria-hidden="true">⏻</span>
+                <small>Ligar computador</small>
+            </button>
+        </div>
+    </main>
+
+    <script src="assets/js/shutdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+:root {
+    font-family: Tahoma, Arial, sans-serif;
+    color-scheme: only light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#windowsXP {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+button,
+textarea,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.area-de-trabalho {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: calc(100% - 44px);
+    padding: 0;
+    background: url("https://images2.alphacoders.com/941/941898.jpg") center / cover no-repeat #1766ad;
+}
+
+.desktop-icon {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    width: 110px;
+    height: 108px;
+    padding: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #fff;
+    text-align: center;
+    text-shadow: 1px 2px 3px #000;
+}
+
+#virtualDesktopFiles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#virtualDesktopFiles .desktop-icon {
+    pointer-events: auto;
+}
+
+.desktop-icon.drop-target {
+    border-color: #fff;
+    background: rgb(205 237 255 / 58%);
+    box-shadow: inset 0 0 0 2px rgb(67 160 241 / 80%);
+}
+
+.desktop-icon.drop-target-folder {
+    border-color: #fff7a8;
+    background: rgb(255 234 120 / 38%);
+    box-shadow: inset 0 0 0 2px rgb(255 222 79 / 88%), 0 0 14px rgb(255 238 136 / 55%);
+}
+
+.folder-icon {
+    filter: drop-shadow(1px 2px 1px rgb(0 0 0 / 28%));
+}
+
+.desktop-icon:hover,
+.desktop-icon.selected {
+    border-color: rgb(255 255 255 / 55%);
+    background: rgb(0 78 152 / 45%);
+}
+
+.desktop-icon:focus-visible {
+    outline: 2px solid #fff;
+}
+
+.desktop-context-menu {
+    position: fixed;
+    z-index: 20000;
+    min-width: 214px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #254f9f;
+    border-radius: 3px;
+    background: #f5f8ff;
+    box-shadow: 2px 3px 10px rgb(0 0 0 / 32%);
+    list-style: none;
+}
+
+.desktop-context-menu[hidden] {
+    display: none;
+}
+
+.desktop-context-menu button {
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    background: transparent;
+    color: #182b54;
+    font: inherit;
+    text-align: left;
+}
+
+.desktop-context-menu button:hover,
+.desktop-context-menu button:focus-visible {
+    background: linear-gradient(#3c8ce6, #1d62bc);
+    color: #fff;
+    outline: 0;
+}
+
+.desktop-context-menu button[hidden] {
+    display: none;
+}
+
+.context-protected {
+    padding: 7px 10px;
+    border-top: 1px solid #c3d0e4;
+    color: #596b88;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.desktop-icon img,
+.app-icon {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.app-icon {
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    filter: drop-shadow(1px 2px 2px rgb(0 0 0 / 55%));
+}
+
+.barra-de-tarefas {
+    position: fixed;
+    z-index: 10000;
+    inset: auto 0 0;
+    display: flex;
+    align-items: stretch;
+    height: 44px;
+    background: linear-gradient(#245edb 0%, #0c8dea 9%, #245edb 18%, #245edb 92%, #173c8d 100%);
+}
+
+#iniciar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 136px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(#3d973d 0%, #6faf72 9%, #3d973d 18%, #3d973d 92%, #245f2a 100%);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    font-style: italic;
+    text-shadow: 1px 2px 3px #003d00;
+}
+
+#iniciar:hover,
+#iniciar[aria-expanded="true"] {
+    filter: brightness(1.12);
+}
+
+#iniciar img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.area-de-notificacao {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    background: linear-gradient(#0fadf4, #108ae5 20%, #108ae5 90%, #24639c);
+    color: #fff;
+}
+
+.quick-launch {
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 7px;
+    transform: translateX(-50%);
+}
+
+.quick-launch button {
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+.quick-launch button:hover,
+.quick-launch button:focus-visible {
+    border-color: #fff;
+    background: rgb(255 255 255 / 20%);
+}
+
+/* Indicador de janela aberta inspirado nas barras de tarefas mais recentes. */
+.quick-launch button.is-open {
+    border-color: rgb(225 246 255 / 82%);
+    background: linear-gradient(135deg, rgb(197 235 255 / 72%), rgb(107 184 237 / 45%));
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 72%), 0 0 8px rgb(174 231 255 / 55%);
+    backdrop-filter: blur(4px);
+}
+
+.quick-launch img,
+.tray-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.tray-icon {
+    display: inline-block;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.tray-icon.volume {
+    background-image: url("https://img.ibxk.com.br/2014/3/programas/7868525214145846.png");
+}
+
+.tray-icon.media {
+    background-image: url("https://icons.iconarchive.com/icons/hopstarter/software/256/Windows-Media-Player-icon.png");
+}
+
+.tray-icon.security {
+    background-image: url("https://1.bp.blogspot.com/_8H6ayPA2iRw/R4Sp5ZVhUnI/AAAAAAAAAJk/Sv91jzKzPZs/s320/cat_icon_security_256.png");
+}
+
+#menuIniciar {
+    position: fixed;
+    z-index: 9998;
+    bottom: 44px;
+    left: 0;
+    width: min(500px, 96vw);
+    height: min(610px, calc(100vh - 54px));
+    overflow: hidden;
+    border: 2px solid #1b58bd;
+    border-radius: 6px 6px 0 0;
+    background: #fff;
+    box-shadow: 4px -4px 18px rgb(0 0 0 / 35%);
+}
+
+#menuIniciar[hidden],
+.xp-window[hidden] {
+    display: none;
+}
+
+.topoIniciar {
+    display: flex;
+    align-items: center;
+    height: 86px;
+    padding: 10px 14px;
+    background: linear-gradient(#245edb, #0c8dea, #245edb);
+}
+
+.avatarIniciar {
+    width: 64px;
+    height: 64px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    background: url("https://aventurasnahistoria.com.br/wp-content/uploads/curiosidades/breaking8.jpg") center / cover;
+}
+
+.usuarioIniciar {
+    margin-left: 16px;
+    color: #fff;
+    font-size: 22px;
+    text-shadow: 1px 2px 4px rgb(0 0 0 / 50%);
+}
+
+.mioloIniciar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(100% - 144px);
+}
+
+.col {
+    padding: 8px 0;
+}
+
+.col:first-child {
+    border-right: 2px solid #bcd2e0;
+}
+
+.col-secundaria {
+    background: #d3e5fd;
+}
+
+.itemIniciar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 14px;
+    border: 0;
+    background: transparent;
+    color: #333;
+    text-align: left;
+}
+
+.itemIniciar:hover,
+.itemIniciar:focus-visible {
+    background: #245edb;
+    color: #fff;
+}
+
+.menu-icon {
+    width: 42px;
+    font-size: 32px;
+    text-align: center;
+}
+
+.footerIniciar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    height: 58px;
+    padding: 0 18px;
+    background: linear-gradient(#245edb, #0c8dea, #245edb);
+}
+
+.btnFooter {
+    color: #fff;
+    text-decoration: none;
+}
+
+.xp-window {
+    position: absolute;
+    z-index: 100;
+    top: 10%;
+    left: 25%;
+    display: flex;
+    flex-direction: column;
+    width: min(680px, calc(100vw - 24px));
+    max-height: calc(100vh - 70px);
+    overflow: hidden;
+    border: 3px solid #1b58bd;
+    border-radius: 7px 7px 2px 2px;
+    background: #ece9d8;
+    box-shadow: 7px 9px 25px rgb(0 0 0 / 45%);
+}
+
+.xp-window.active-window {
+    border-color: #1455d9;
+}
+
+.window-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 32px;
+    padding: 3px 4px 3px 9px;
+    background: linear-gradient(90deg, #0a47ba, #4b91e9, #0a47ba);
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 1px 1px 1px #082e78;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+.window-actions {
+    display: flex;
+    gap: 3px;
+}
+
+.window-actions button {
+    width: 27px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: #e75c3c;
+    color: #fff;
+    font-weight: 700;
+}
+
+.window-actions button[data-action="minimize"] {
+    background: #2c75dc;
+}
+
+.window-content {
+    overflow: auto;
+    padding: 18px;
+    color: #222;
+    background: #fff;
+}
+
+.window-content h2 {
+    color: #164b9b;
+}
+
+.info-images {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 103px;
+}
+
+.info-images img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.notepad-toolbar,
+.paint-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 38px;
+    padding: 5px 8px;
+    border-bottom: 1px solid #aaa;
+}
+
+.notepad-toolbar button,
+.paint-toolbar button,
+.save-actions button {
+    padding: 3px 9px;
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+    background: linear-gradient(#fff, #d8e7f7);
+    color: #162d50;
+}
+
+.notepad-toolbar button:hover,
+.paint-toolbar button:hover,
+.save-actions button:hover,
+.paint-toolbar button.is-active {
+    border-color: #1c5ead;
+    background: linear-gradient(#dff3ff, #9fd0f5);
+}
+
+#noteStatus {
+    margin-left: auto;
+    color: #555;
+    font-size: 13px;
+}
+
+#paintStatus {
+    margin-left: auto;
+    color: #555;
+    font-size: 13px;
+}
+
+.notepad {
+    width: 100%;
+    min-height: 330px;
+    resize: vertical;
+    padding: 10px;
+    border: 0;
+    outline: 0;
+    font-family: "Lucida Console", Consolas, monospace;
+}
+
+.calculator-window {
+    width: 330px;
+}
+
+.calculator {
+    padding: 12px;
+}
+
+.calculator-display {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    overflow: hidden;
+    padding: 9px;
+    border: 2px inset #fff;
+    background: #e8f0d8;
+    font: 26px monospace;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.calculator-keys button {
+    min-height: 42px;
+}
+
+.calculator-keys .equals {
+    grid-row: span 2;
+}
+
+.calculator-keys .zero {
+    grid-column: span 2;
+}
+
+.paint-window {
+    width: min(720px, calc(100vw - 24px));
+}
+
+#paintCanvas {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 180px);
+    background: #fff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.recycle-window {
+    width: min(480px, calc(100vw - 24px));
+}
+
+.save-dialog {
+    top: 18%;
+    left: 50%;
+    width: min(460px, calc(100vw - 24px));
+    transform: translateX(-50%);
+}
+
+.save-form {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    background: #ece9d8;
+    color: #222;
+}
+
+.save-form input,
+.save-form select {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+}
+
+.save-hint {
+    margin: 4px 0 0;
+    color: #4a4a4a;
+    font-size: 13px;
+}
+
+.file-list {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.file-list-empty {
+    margin: 12px 0;
+    color: #555;
+}
+
+.file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid #b7c7d8;
+    background: #f7fbff;
+}
+
+.file-row-icon {
+    font-size: 28px;
+}
+
+.file-row-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-row-name {
+    display: block;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-row-meta {
+    display: block;
+    margin-top: 2px;
+    color: #555;
+    font-size: 12px;
+}
+
+.file-row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.file-row-actions button + button {
+    margin-left: 4px;
+}
+
+.file-row button {
+    padding: 3px 8px;
+    border: 1px solid #7f9db9;
+    background: #e5f1fb;
+}
+
+.file-manager-window,
+.file-viewer-window {
+    width: min(620px, calc(100vw - 24px));
+}
+
+.file-viewer-content {
+    min-height: 260px;
+}
+
+.file-viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 180px);
+    margin: 0 auto;
+    border: 1px solid #9ab1cc;
+    background: #fff;
+}
+
+.pdf-preview {
+    min-height: 240px;
+    padding: 24px;
+    border: 1px solid #999;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+    color: #222;
+    font-family: Georgia, serif;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.save-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 650px) {
+    .area-de-trabalho {
+        min-height: calc(100vh - 44px);
+    }
+
+    .desktop-icon {
+        width: 88px;
+        height: 92px;
+        padding: 4px;
+        font-size: 12px;
+    }
+
+    .desktop-icon img,
+    .app-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .desktop-context-menu {
+        min-width: min(230px, calc(100vw - 16px));
+    }
+
+    .file-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .file-row-main {
+        min-width: calc(100% - 46px);
+    }
+
+    .file-row-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .xp-window {
+        top: 8px;
+        left: 8px;
+    }
+
+    .area-de-notificacao .tray-icon,
+    .quick-launch {
+        display: none;
+    }
+
+    #iniciar {
+        min-width: 108px;
+        padding-inline: 12px;
+        font-size: 18px;
+    }
+}

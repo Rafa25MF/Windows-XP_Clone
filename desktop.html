@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Clone educacional do Windows XP com área de trabalho, aplicativos e janelas interativas.">
+    <title>Windows XP Clone</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script defer src="assets/js/script.js"></script>
+</head>
+
+<body>
+    <h1 class="sr-only">Windows XP Clone</h1>
+    <main id="windowsXP">
+        <section id="desktop" class="area-de-trabalho" aria-label="Área de trabalho">
+            <button id="recycleDesktop" class="desktop-icon" type="button" data-desktop-id="recycle" data-window="recycleWindow">
+                <img id="lixeira" src="https://images.icon-icons.com/12/PNG/256/recycle_recyclebin_full_delete_trash_1772.png" alt="">
+                <span>Lixeira</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="windows-history" data-window="windowsHistory">
+                <span class="app-icon folder-icon" aria-hidden="true">📁</span>
+                <span>História do Windows</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="linux-history" data-window="linuxHistory">
+                <span class="app-icon folder-icon" aria-hidden="true">📁</span>
+                <span>História do Linux</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="mac-history" data-window="macHistory">
+                <span class="app-icon folder-icon" aria-hidden="true">📁</span>
+                <span>História do macOS</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="notepad" data-window="notepadWindow">
+                <span class="app-icon" aria-hidden="true">📝</span>
+                <span>Bloco de Notas</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="calculator" data-window="calculatorWindow">
+                <span class="app-icon" aria-hidden="true">🧮</span>
+                <span>Calculadora</span>
+            </button>
+            <button class="desktop-icon" type="button" data-desktop-id="paint" data-window="paintWindow">
+                <span class="app-icon" aria-hidden="true">🎨</span>
+                <span>Paint</span>
+            </button>
+            <button id="filesDesktop" class="desktop-icon" type="button" data-desktop-id="files" data-window="fileManagerWindow">
+                <span class="app-icon folder-icon" aria-hidden="true">📁</span>
+                <span>Meus Arquivos</span>
+            </button>
+            <div id="virtualDesktopFiles" aria-live="polite"></div>
+            <menu id="desktopContextMenu" class="desktop-context-menu" aria-label="Ações do item" hidden>
+                <li><button id="contextOpen" type="button">Abrir</button></li>
+                <li><button id="contextRename" type="button">Renomear</button></li>
+                <li><button id="contextMoveToFiles" type="button">Mover para Meus Arquivos</button></li>
+                <li><button id="contextDelete" type="button">Excluir</button></li>
+                <li id="contextProtected" class="context-protected" hidden>Itens originais não podem ser excluídos.</li>
+            </menu>
+
+            <section id="menuIniciar" aria-label="Menu Iniciar" hidden>
+                <header class="topoIniciar">
+                    <div class="avatarIniciar" aria-hidden="true"></div>
+                    <h2 class="usuarioIniciar">Usuário</h2>
+                </header>
+                <div class="mioloIniciar">
+                    <div class="col">
+                        <button class="itemIniciar" type="button" data-window="windowsHistory"><span class="menu-icon">🌐</span><span><strong>Internet</strong><br>História do Windows</span></button>
+                        <button class="itemIniciar" type="button" data-window="notepadWindow"><span class="menu-icon">📝</span><span>Bloco de Notas</span></button>
+                        <button class="itemIniciar" type="button" data-window="calculatorWindow"><span class="menu-icon">🧮</span><span>Calculadora</span></button>
+                    </div>
+                    <div class="col col-secundaria">
+                        <button class="itemIniciar" type="button" data-window="paintWindow"><span class="menu-icon">🎨</span><span>Paint</span></button>
+                        <button class="itemIniciar" type="button" data-window="recycleWindow"><span class="menu-icon">🗑️</span><span>Lixeira</span></button>
+                    </div>
+                </div>
+                <footer class="footerIniciar">
+                    <a class="btnFooter" href="logoff.html">🔐 <span>Fazer logoff</span></a>
+                    <a class="btnFooter" href="shutdown.html">⏻ <span>Desligar</span></a>
+                </footer>
+            </section>
+
+            <!-- Janelas educacionais preservam as imagens e os textos completos do projeto original. -->
+            <article class="xp-window info-window" id="windowsHistory" hidden>
+                <header class="window-titlebar"><span>História do Windows</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="window-content">
+                    <div class="info-images">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCjwE-UVWC8qYPjPYEVAXcia-HIGg6Oiz8VA&s" alt="Imagem histórica relacionada ao Windows">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-Lu_37CX6t-1cn1RCwcoMVIpDOVOQD-mU9w&s" alt="Logotipo do Windows">
+                    </div>
+                    <hr>
+                    <h2>MS-DOS</h2>
+                    <p><strong>Lançado em 1981</strong></p>
+                    <p>O MS-DOS (Microsoft Disk Operating System) foi um sistema operacional de linha de comando criado pela Microsoft para computadores IBM PC. Dominou o mercado de PCs nos anos 80 antes da chegada do Windows.</p>
+                    <h2>Windows 1.0</h2>
+                    <p><strong>Lançado em 1985</strong></p>
+                    <p>Foi a primeira versão do sistema operacional gráfico da Microsoft. Rodava sobre o MS-DOS e oferecia uma interface gráfica com janelas, mouse e ícones, embora ainda muito limitada.</p>
+                    <h2>Windows 95</h2>
+                    <p><strong>Lançado em 1995</strong></p>
+                    <p>O Windows 95 marcou uma grande evolução, introduzindo a barra de tarefas, o menu Iniciar e suporte a multitarefa. Foi um grande sucesso comercial e estabeleceu o padrão para futuras versões do Windows.</p>
+                </div>
+            </article>
+
+            <article class="xp-window info-window" id="linuxHistory" hidden>
+                <header class="window-titlebar"><span>História do Linux</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="window-content">
+                    <div class="info-images">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKfzKLHIpUdEgmM70duj2dVbZ3WTZc7EJJkw&s" alt="Imagem histórica relacionada ao Linux">
+                        <img src="https://b.thumbs.redditmedia.com/deTuYAPbskLb5KCpvOtTvI2_a-GOpMYnuj1VbUIKOOs.jpg" alt="Representação visual do Linux">
+                    </div>
+                    <hr>
+                    <h2>Linux</h2>
+                    <p><strong>Lançado em 1991</strong></p>
+                    <p>O Linux foi criado por Linus Torvalds como um kernel de código aberto inspirado no UNIX. Tornou-se a base de inúmeras distribuições, como Ubuntu, Debian e Fedora, e é amplamente usado em servidores, sistemas embarcados e smartphones.</p>
+                    <h2>Android</h2>
+                    <p><strong>Lançado em 2008</strong></p>
+                    <p>Desenvolvido inicialmente pela Android Inc. e adquirido pela Google, o Android é baseado no kernel Linux e tornou-se um dos sistemas operacionais móveis mais usados no mundo, presente em smartphones e diversos dispositivos.</p>
+                </div>
+            </article>
+
+            <article class="xp-window info-window" id="macHistory" hidden>
+                <header class="window-titlebar"><span>História da Apple</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="window-content">
+                    <div class="info-images">
+                        <img src="https://files.shapes.inc/api/files/avatar_33a656de-3216-4dc8-ba05-a64f994fcbc0.png" alt="Imagem histórica relacionada à Apple">
+                        <img src="https://cdn-icons-png.freepik.com/256/121/121144.png?semt=ais_white_label" alt="Logotipo da Apple">
+                    </div>
+                    <hr>
+                    <h2>Mac OS</h2>
+                    <p><strong>Lançado em 1984</strong></p>
+                    <p>Desenvolvido pela Apple, o Mac OS original introduziu uma interface gráfica inovadora, baseada em janelas e ícones. Evoluiu para o macOS moderno, baseado no UNIX, com maior estabilidade e integração com o ecossistema da Apple.</p>
+                    <h2>iOS</h2>
+                    <p><strong>Lançado em 2007</strong></p>
+                    <p>O iOS foi lançado junto com o primeiro iPhone pela Apple. É conhecido por sua fluidez, segurança e integração com o hardware da Apple. Revolucionou a indústria de smartphones e aplicativos móveis.</p>
+                </div>
+            </article>
+
+            <article class="xp-window" id="notepadWindow" hidden>
+                <header class="window-titlebar"><span>Sem título - Bloco de Notas</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="notepad-toolbar"><button id="newNote" type="button">Novo</button><button id="saveNote" type="button">Salvar</button><button id="saveAsNote" type="button">Salvar como...</button><button id="clearNote" type="button">Limpar</button><span id="noteStatus" role="status">Pronto</span></div>
+                <textarea id="notepadText" class="notepad" aria-label="Texto do Bloco de Notas" spellcheck="true"></textarea>
+            </article>
+
+            <article class="xp-window calculator-window" id="calculatorWindow" hidden>
+                <header class="window-titlebar"><span>Calculadora</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="calculator" aria-label="Calculadora básica">
+                    <output id="calculatorDisplay" class="calculator-display">0</output>
+                    <div id="calculatorKeys" class="calculator-keys">
+                        <button type="button" data-key="clear">C</button><button type="button" data-key="backspace">⌫</button><button type="button" data-key="operator" data-value="/">÷</button><button type="button" data-key="operator" data-value="*">×</button>
+                        <button type="button" data-key="number" data-value="7">7</button><button type="button" data-key="number" data-value="8">8</button><button type="button" data-key="number" data-value="9">9</button><button type="button" data-key="operator" data-value="-">−</button>
+                        <button type="button" data-key="number" data-value="4">4</button><button type="button" data-key="number" data-value="5">5</button><button type="button" data-key="number" data-value="6">6</button><button type="button" data-key="operator" data-value="+">+</button>
+                        <button type="button" data-key="number" data-value="1">1</button><button type="button" data-key="number" data-value="2">2</button><button type="button" data-key="number" data-value="3">3</button><button type="button" class="equals" data-key="equals">=</button>
+                        <button type="button" class="zero" data-key="number" data-value="0">0</button><button type="button" data-key="decimal">,</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="xp-window paint-window" id="paintWindow" hidden>
+                <header class="window-titlebar"><span>Paint</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="paint-toolbar"><label>Cor <input id="paintColor" type="color" value="#000000"></label><label>Espessura <input id="paintSize" type="range" min="1" max="20" value="4"></label><button id="eraserCanvas" type="button" aria-pressed="false">Borracha</button><button id="undoCanvas" type="button">Desfazer</button><button id="clearCanvas" type="button">Limpar</button><button id="savePaint" type="button">Salvar</button><button id="saveAsPaint" type="button">Salvar como...</button><span id="paintStatus" role="status">Pronto</span></div>
+                <canvas id="paintCanvas" width="640" height="360" aria-label="Área de desenho do Paint"></canvas>
+            </article>
+
+            <article class="xp-window recycle-window" id="recycleWindow" hidden>
+                <header class="window-titlebar"><span>Lixeira</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="window-content"><p id="recycleMessage">A lixeira está vazia.</p><div id="recycleItems" class="file-list"></div><button id="emptyRecycle" type="button" disabled>Esvaziar lixeira</button></div>
+            </article>
+
+            <article class="xp-window file-manager-window" id="fileManagerWindow" hidden>
+                <header class="window-titlebar"><span>Meus Arquivos</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div class="window-content"><p>Itens guardados em <strong>Meus Arquivos</strong>. Arraste arquivos da área de trabalho para esta pasta ou use o menu do botão direito.</p><div id="fileManagerItems" class="file-list"></div></div>
+            </article>
+
+            <article class="xp-window file-viewer-window" id="fileViewerWindow" hidden>
+                <header class="window-titlebar"><span id="fileViewerTitle">Visualizador</span><div class="window-actions"><button type="button" data-action="minimize" aria-label="Minimizar">_</button><button type="button" data-action="close" aria-label="Fechar">×</button></div></header>
+                <div id="fileViewerContent" class="window-content file-viewer-content"></div>
+            </article>
+
+            <!-- Diálogo no estilo XP: define nome e tipo antes do seletor de arquivos do sistema. -->
+            <article class="xp-window save-dialog" id="saveDialog" hidden role="dialog" aria-modal="true" aria-labelledby="saveDialogTitle">
+                <header class="window-titlebar"><span id="saveDialogTitle">Salvar como</span><div class="window-actions"><button id="closeSaveDialog" type="button" aria-label="Fechar">×</button></div></header>
+                <form id="saveForm" class="save-form">
+                    <label for="saveFileName">Nome do arquivo</label>
+                    <input id="saveFileName" name="fileName" type="text" autocomplete="off" required>
+                    <label for="saveFileType">Salvar como tipo</label>
+                    <select id="saveFileType" name="fileType"></select>
+                    <label for="saveDestination">Salvar em</label>
+                    <select id="saveDestination" name="destination"><option value="machine">Computador atual</option><option value="xp">Windows XP fictício</option></select>
+                    <p id="saveFileHint" class="save-hint">Na próxima janela, escolha a Área de Trabalho e confirme Salvar.</p>
+                    <div class="save-actions"><button id="cancelSaveDialog" type="button">Cancelar</button><button type="submit">Salvar</button></div>
+                </form>
+            </article>
+        </section>
+
+        <footer class="barra-de-tarefas">
+            <button id="iniciar" type="button" aria-expanded="false"><img src="https://cdn.frankerfacez.com/emoticon/751224/4" alt=""> Iniciar</button>
+            <div class="quick-launch" aria-label="Atalhos de história">
+                <button type="button" data-window="windowsHistory" aria-label="História do Windows"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYnlGduAFQv-ukCFC6hisFzVMlNML6ipA0GQ&s" alt=""></button>
+                <button type="button" data-window="linuxHistory" aria-label="História do Linux"><img src="https://arcadiahost.com.br/wp-content/uploads/2022/02/logoLinux.png" alt=""></button>
+                <button type="button" data-window="macHistory" aria-label="História do macOS"><img src="https://cdn-icons-png.flaticon.com/256/0/747.png" alt=""></button>
+            </div>
+            <div class="area-de-notificacao"><span class="tray-icon volume" aria-hidden="true"></span><span class="tray-icon media" aria-hidden="true"></span><span class="tray-icon security" aria-hidden="true"></span><time id="relogio">--:--</time></div>
+        </footer>
+    </main>
+</body>
+
+</html>
